@@ -147,3 +147,83 @@ body::before {
   .opening-card { animation: none; }
   .invitation-opening { transition: none; }
 }
+
+
+/* Bride & Groom portraits — royal purple and antique gold */
+.couple {
+  position: relative;
+  overflow: hidden;
+  color: #f8f1e8;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(171,130,181,.2), transparent 55%),
+    #38203f;
+}
+.couple::before, .couple::after {
+  content: "❧";
+  position: absolute;
+  color: rgba(211,177,119,.22);
+  font: 5rem var(--serif);
+  pointer-events: none;
+}
+.couple::before { top: 2rem; left: 3vw; transform: rotate(-35deg); }
+.couple::after { right: 3vw; bottom: 2rem; transform: rotate(145deg); }
+.couple .eyebrow { color: #d8bd8a; }
+.couple h2 em { color: #d8bd8a; }
+.couple .section-intro { color: rgba(248,241,232,.72); }
+.couple-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+  width: min(100%, 58rem);
+  margin: 0 auto;
+}
+.couple-card { min-width: 0; padding: 1.1rem 1.1rem 1.5rem; }
+.couple-photo-frame {
+  position: relative;
+  width: min(100%, 21rem);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 1.5rem;
+  padding: .55rem;
+  border: 1px solid #c6a66d;
+  outline: 1px solid rgba(198,166,109,.55);
+  outline-offset: 5px;
+  background: linear-gradient(145deg, #d8bd8a, #76543e 45%, #d8bd8a);
+  box-shadow: 0 18px 45px rgba(0,0,0,.28);
+}
+.couple-photo-frame::before {
+  content: "✦";
+  position: absolute;
+  z-index: 1;
+  top: -.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e4c98f;
+  font-size: 1.4rem;
+  text-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+.couple-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 1px solid rgba(255,255,255,.35);
+}
+.couple-role {
+  margin: 0 0 .15rem;
+  color: #d8bd8a;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+}
+.couple-card h3 {
+  margin: 0;
+  color: #fff8ef;
+  font: 500 clamp(2.2rem, 5vw, 3.3rem)/1.1 var(--serif);
+}
+.couple-flourish { display: block; margin-top: .65rem; color: #d8bd8a; letter-spacing: .35em; }
+@media (max-width: 600px) {
+  .couple-grid { grid-template-columns: 1fr; gap: 2.6rem; max-width: 23rem; }
+  .couple-card { padding: .5rem .5rem 1rem; }
+  .couple-photo-frame { width: min(82%, 19rem); }
+}
